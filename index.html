@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>SADAT AI — Pakistan Job Finder</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--light:#f3f7fb;--ink:#172536;--muted:#617286;--line:#dce5ee}
+*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#10243a,#1769aa);color:white;padding:28px 18px 34px}
+.wrap{max-width:900px;margin:auto}.brand{font-size:13px;letter-spacing:2px;font-weight:700;opacity:.85}
+h1{font-size:30px;margin:8px 0}.sub{max-width:620px;line-height:1.5;color:#e3effa}
+main{max-width:900px;margin:-16px auto 40px;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 5px 20px #18344c0d}
+h2{font-size:19px;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;font-weight:650;margin-bottom:6px;color:#34495e}
+input,select{width:100%;padding:12px;border:1px solid #cbd7e2;border-radius:10px;background:white;font:inherit;color:var(--ink)}
+button,.btn{display:inline-block;border:0;border-radius:10px;background:var(--blue);color:white;padding:12px 16px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+button{width:100%;margin-top:14px}.note{font-size:13px;color:var(--muted);line-height:1.5}
+.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.source{border:1px solid var(--line);border-radius:12px;padding:13px;text-decoration:none;color:var(--ink);font-weight:700}
+.source small{display:block;color:var(--muted);font-weight:400;margin-top:5px}
+.status{background:#fff7df;border:1px solid #f1dfaa;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 20px 28px}
+@media(max-width:600px){.grid,.sources{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">SADAT AI</div>
+<h1>Pakistan Job Finder</h1>
+<div class="sub">Find job opportunities by education, experience, province and job category. Your next opportunity starts here.</div>
+</div></header>
+<main>
+<section class="panel">
+<h2>Find jobs that match you</h2>
+<form id="searchForm">
+<div class="grid">
+<div><label for="education">Education</label><select id="education"><option value="">Select education</option><option>Matric</option><option>Intermediate / ICS</option><option>DAE / Diploma</option><option>Bachelor's</option><option>Master's</option><option>Other</option></select></div>
+<div><label for="province">Province / Region</label><select id="province"><option value="">All Pakistan</option><option>Balochistan</option><option>Khyber Pakhtunkhwa</option><option>Punjab</option><option>Sindh</option><option>Islamabad</option><option>Gilgit-Baltistan</option><option>Azad Jammu & Kashmir</option></select></div>
+<div><label for="category">Job category</label><select id="category"><option value="">Any category</option><option>Clerical / Administration</option><option>Healthcare / Dispenser</option><option>Teaching</option><option>Police / Security</option><option>Engineering / Technical</option><option>Other</option></select></div>
+<div><label for="experience">Experience</label><select id="experience"><option value="">Any experience</option><option>Fresh / No experience</option><option>Less than 1 year</option><option>1–2 years</option><option>3–5 years</option><option>More than 5 years</option></select></div>
+</div>
+<button type="submit">Show matching job sources</button>
+</form>
+<p class="note" id="result" aria-live="polite">This first version helps you choose relevant job sources. Live job collection and AI matching will be connected in a later build.</p>
+</section>
+<section class="panel">
+<h2>Official job sources</h2>
+<div class="sources">
+<a class="source" href="https://njp.gov.pk/" target="_blank" rel="noopener">National Jobs Portal<small>Federal government vacancies</small></a>
+<a class="source" href="https://www.fpsc.gov.pk/" target="_blank" rel="noopener">FPSC<small>Federal Public Service Commission</small></a>
+<a class="source" href="https://www.bpsc.gob.pk/" target="_blank" rel="noopener">BPSC<small>Balochistan Public Service Commission</small></a>
+</div>
+</section>
+<section class="panel">
+<h2>How SADAT AI will work</h2>
+<p>1. Collect public job advertisements from official sources.</p>
+<p>2. Check qualification, age limits, location and closing dates.</p>
+<p>3. Match vacancies to a candidate profile.</p>
+<p>4. Show the original advertisement and official application link.</p>
+<div class="status"><strong>Prototype notice:</strong> This is an initial mobile-friendly demo. It does not yet crawl websites, verify live vacancies, store profiles or submit applications. Every vacancy in the future system must be checked against its original source.</div>
+</section>
+</main>
+<footer>SADAT AI — Pakistan Job Finder · Early prototype</footer>
+<script>
+document.getElementById('searchForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const education=document.getElementById('education').value||'any education';
+ const province=document.getElementById('province').value||'all Pakistan';
+ const category=document.getElementById('category').value||'any category';
+ const experience=document.getElementById('experience').value||'any experience';
+ document.getElementById('result').textContent='Your search profile: '+education+' · '+province+' · '+category+' · '+experience+'. This demo currently links to official sources; automated matching will be added next.';
+});
+</script>
+</body></html>
